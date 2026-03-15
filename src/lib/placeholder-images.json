@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cyber-bg",
+      "description": "Abstract cybersecurity digital background",
+      "imageUrl": "https://picsum.photos/seed/cyber1/1920/1080",
+      "imageHint": "cyber security background"
+    },
+    {
+      "id": "user-avatar",
+      "description": "User profile avatar",
+      "imageUrl": "https://picsum.photos/seed/user12/200/200",
+      "imageHint": "profile portrait"
+    }
+  ]
 }
