@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -6,12 +5,17 @@ import { SidebarNav } from "@/components/sidebar-nav"
 import { DashboardModule } from "@/components/dashboard-module"
 import { PhishingModule } from "@/components/phishing-module"
 import { LoginModule } from "@/components/login-module"
-import { Bell, Search, ShieldCheck, User } from "lucide-react"
+import { Bell, Search, ShieldCheck } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { cn } from "@/lib/utils"
 
 export default function Home() {
   const [activeModule, setActiveModule] = useState('dashboard')
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
+
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar')
 
   const renderModule = () => {
     switch(activeModule) {
@@ -24,9 +28,17 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen bg-background">
-      <SidebarNav activeModule={activeModule} onModuleChange={setActiveModule} />
+      <SidebarNav 
+        activeModule={activeModule} 
+        onModuleChange={setActiveModule} 
+        collapsed={isSidebarCollapsed}
+        onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+      />
       
-      <main className="flex-1 ml-20 md:ml-64 p-8 transition-all duration-300">
+      <main className={cn(
+        "flex-1 p-8 transition-all duration-300 ease-in-out",
+        isSidebarCollapsed ? "ml-20" : "ml-64"
+      )}>
         <header className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
           <div className="flex items-center gap-4 w-full max-w-xl">
             <div className="relative w-full">
@@ -52,7 +64,11 @@ export default function Home() {
                 <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Level 4 Admin</p>
               </div>
               <Avatar className="h-10 w-10 border-2 border-primary/20 p-0.5">
-                <AvatarImage src="https://picsum.photos/seed/cipher/100/100" />
+                <AvatarImage 
+                  src={userAvatar?.imageUrl} 
+                  alt="Admin Avatar" 
+                  data-ai-hint={userAvatar?.imageHint}
+                />
                 <AvatarFallback className="bg-primary/10 text-primary">AR</AvatarFallback>
               </Avatar>
             </div>
